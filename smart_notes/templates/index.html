@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="lang-switch">
+        <button id="langRuBtn" class="lang-btn active" type="button">RU</button>
+        <button id="langEnBtn" class="lang-btn" type="button">EN</button>
+      </div>
+
+      <section class="card auth-card" id="authSection">
+        <h1 data-i18n="app_title">Smart Notes</h1>
+        <p class="subtitle" data-i18n="subtitle">Portfolio Fullstack Project</p>
+
+        <div class="tabs">
+          <button id="showLoginBtn" class="tab-btn active" type="button" data-i18n="login_tab">Login</button>
+          <button id="showRegisterBtn" class="tab-btn" type="button" data-i18n="register_tab">Register</button>
+        </div>
+
+        <form id="authForm">
+          <label>
+            <span data-i18n="username_label">Username</span>
+            <input id="usernameInput" type="text" minlength="3" required />
+          </label>
+          <label>
+            <span data-i18n="password_label">Password</span>
+            <input id="passwordInput" type="password" minlength="6" required />
+          </label>
+          <button id="authSubmitBtn" type="submit" data-i18n="login_tab">Login</button>
+        </form>
+      </section>
+
+      <section class="card notes-card hidden" id="notesSection">
+        <div class="notes-header">
+          <h2 data-i18n="your_notes">Your notes</h2>
+          <div>
+            <span id="welcomeText"></span>
+            <button id="logoutBtn" class="danger" data-i18n="logout_btn">Logout</button>
+          </div>
+        </div>
+
+        <form id="noteForm">
+          <input
+            id="noteTitle"
+            type="text"
+            maxlength="120"
+            required
+            data-i18n-placeholder="title_placeholder"
+            placeholder="Note title"
+          />
+          <textarea
+            id="noteDescription"
+            rows="3"
+            maxlength="1000"
+            data-i18n-placeholder="description_placeholder"
+            placeholder="Write note description..."
+            required
+          ></textarea>
+          <button type="submit" data-i18n="create_note">Create note</button>
+        </form>
+
+        <ul id="notesList" class="notes-list"></ul>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
